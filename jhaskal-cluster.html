@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jhaskal Cluster | Assam Samagra Siksha | Block Agomani, Dhubri</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Merriweather:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --deep-green: #0a4a2e;
+    --leaf: #1a7a4a;
+    --gold: #c9972b;
+    --gold-light: #f5e6c0;
+    --cream: #faf8f3;
+    --charcoal: #1e1e1e;
+    --muted: #5a5a5a;
+    --border: #d4d0c8;
+    --white: #ffffff;
+    --red-notice: #b03030;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── TOP STRIP ── */
+  .top-strip {
+    background: var(--deep-green);
+    color: #c8e6c9;
+    font-size: 12px;
+    padding: 5px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .top-strip span { opacity: 0.85; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-circle {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--deep-green), var(--leaf));
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 28px;
+    box-shadow: 0 2px 12px rgba(10,74,46,0.25);
+  }
+  .header-text h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--deep-green);
+    line-height: 1.2;
+  }
+  .header-text .assamese-title {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--leaf);
+    margin-top: 2px;
+  }
+  .header-text .sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--deep-green);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  nav a {
+    color: #d4edd9;
+    text-decoration: none;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  nav a:hover, nav a.active {
+    background: var(--gold);
+    color: var(--deep-green);
+    font-weight: 700;
+  }
+
+  /* ── NOTICE TICKER ── */
+  .notice-bar {
+    background: var(--red-notice);
+    color: white;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .notice-label {
+    background: white;
+    color: var(--red-notice);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+  .notice-ticker {
+    font-size: 13px;
+    white-space: nowrap;
+    animation: ticker 22s linear infinite;
+  }
+  @keyframes ticker {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 32px 24px; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Merriweather', serif;
+    font-size: 1.4rem;
+    color: var(--deep-green);
+    border-left: 5px solid var(--gold);
+    padding-left: 14px;
+    margin-bottom: 8px;
+  }
+  .section-title-as {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 1rem;
+    color: var(--leaf);
+    padding-left: 19px;
+    margin-bottom: 24px;
+  }
+
+  /* ── HERO (Home) ── */
+  .hero {
+    background: linear-gradient(135deg, var(--deep-green) 0%, #166040 60%, #1a7a4a 100%);
+    border-radius: 12px;
+    padding: 40px 32px;
+    color: white;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🏫';
+    position: absolute;
+    right: 24px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    opacity: 0.12;
+  }
+  .hero h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .hero .as-sub {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 1.1rem;
+    opacity: 0.85;
+    margin-bottom: 18px;
+  }
+  .hero p { font-size: 14px; opacity: 0.8; max-width: 520px; line-height: 1.7; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+  .stat-card .num {
+    font-family: 'Merriweather', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--deep-green);
+  }
+  .stat-card .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .stat-card .lbl-as { font-family: 'Noto Sans Bengali', sans-serif; font-size: 11px; color: var(--leaf); }
+
+  /* ── SCHOOL CARDS ── */
+  .schools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .school-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    border-top: 4px solid var(--leaf);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .school-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .school-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+  .badge-hs  { background: #fff3cd; color: #856404; }
+  .badge-lps { background: #d1ecf1; color: #0c5460; }
+  .badge-me  { background: #d4edda; color: #155724; }
+  .badge-vlp { background: #f8d7da; color: #721c24; }
+  .school-name { font-weight: 700; font-size: 15px; color: var(--charcoal); margin-bottom: 2px; line-height: 1.3; }
+  .school-name-as { font-family: 'Noto Sans Bengali', sans-serif; font-size: 12px; color: var(--leaf); margin-bottom: 8px; font-weight: 600; }
+  .school-meta { font-size: 12px; color: var(--muted); }
+  .school-meta span { display: block; }
+
+  /* ── SCHOOL INDEX ── */
+  .school-index {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border-left: 5px solid var(--deep-green);
+  }
+  .school-index-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--deep-green);
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--gold-light);
+    padding-bottom: 8px;
+    font-family: 'Noto Sans Bengali', sans-serif;
+  }
+  .school-index-list {
+    columns: 2;
+    column-gap: 32px;
+    padding-left: 18px;
+    margin: 0;
+  }
+  .school-index-list li {
+    margin-bottom: 8px;
+    break-inside: avoid;
+    font-size: 13px;
+  }
+  .school-index-list a {
+    text-decoration: none;
+    color: var(--deep-green);
+    font-weight: 600;
+    transition: color 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .school-index-list a:hover { color: var(--gold); }
+  .as-link {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 11px;
+    color: var(--leaf);
+    font-weight: 400;
+  }
+  .school-index-list a:hover .as-link { color: var(--gold); }
+  @media (max-width: 600px) { .school-index-list { columns: 1; } }
+
+  /* ── NOTICES ── */
+  .notice-list { display: flex; flex-direction: column; gap: 14px; }
+  .notice-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .notice-item.urgent { border-left-color: var(--red-notice); }
+  .notice-date { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .notice-title { font-weight: 600; font-size: 14px; color: var(--charcoal); }
+  .notice-title-as { font-family: 'Noto Sans Bengali', sans-serif; font-size: 13px; color: var(--leaf); margin-top: 2px; }
+  .notice-tag {
+    font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+    background: var(--gold-light); color: var(--gold);
+    white-space: nowrap;
+  }
+  .notice-tag.urgent { background: #fdecea; color: var(--red-notice); }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .info-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .info-box h3 { font-size: 14px; font-weight: 700; color: var(--deep-green); margin-bottom: 14px; border-bottom: 2px solid var(--gold-light); padding-bottom: 8px; }
+  .info-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid #f0eeea; font-size: 13px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .key { color: var(--muted); }
+  .info-row .val { font-weight: 600; color: var(--charcoal); text-align: right; }
+  .crc-card {
+    background: linear-gradient(135deg, var(--deep-green), var(--leaf));
+    color: white;
+    border-radius: 10px;
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .crc-avatar { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.2); margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .crc-card h3 { font-family: 'Merriweather', serif; font-size: 1.1rem; margin-bottom: 4px; }
+  .crc-card .role { font-size: 12px; opacity: 0.8; margin-bottom: 12px; }
+  .crc-card .as-role { font-family: 'Noto Sans Bengali', sans-serif; font-size: 12px; opacity: 0.75; }
+
+  /* ── CALENDAR ── */
+  .calendar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .cal-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cal-month {
+    background: var(--deep-green);
+    color: white;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; justify-content: space-between;
+  }
+  .cal-month .as { font-family: 'Noto Sans Bengali', sans-serif; font-size: 12px; opacity: 0.8; }
+  .cal-events { padding: 12px 16px; }
+  .cal-event { font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed #eee; display: flex; gap: 8px; align-items: flex-start; }
+  .cal-event:last-child { border-bottom: none; }
+  .cal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 5px; }
+
+  /* ── GALLERY ── */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .gallery-item {
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-item:hover { transform: scale(1.03); }
+  .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(10,74,46,0.8); color: white; font-size: 11px; padding: 5px 8px; text-align: center; }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .contact-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .contact-card h3 { font-size: 14px; font-weight: 700; color: var(--deep-green); margin-bottom: 16px; }
+  .contact-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; font-size: 13px; }
+  .contact-icon { font-size: 18px; flex-shrink: 0; }
+  .contact-label { font-size: 11px; color: var(--muted); }
+  .contact-val { font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep-green);
+    color: #a8d5b5;
+    text-align: center;
+    padding: 22px 24px;
+    font-size: 12px;
+    margin-top: 40px;
+  }
+  footer .as { font-family: 'Noto Sans Bengali', sans-serif; margin-bottom: 6px; font-size: 13px; color: #c8e6c9; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── ADMIN PANEL ── */
+  .admin-login-wrap {
+    max-width: 420px; margin: 40px auto;
+    background: var(--white); border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    padding: 36px 32px; text-align: center;
+  }
+  .admin-login-wrap .lock { font-size: 48px; margin-bottom: 12px; }
+  .admin-login-wrap h2 { font-family: 'Merriweather', serif; color: var(--deep-green); font-size: 1.2rem; margin-bottom: 4px; }
+  .admin-login-wrap p { font-size: 12px; color: var(--muted); margin-bottom: 24px; font-family: 'Noto Sans Bengali', sans-serif; }
+  .admin-input {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 14px; margin-bottom: 14px;
+    font-family: inherit; outline: none; transition: border 0.2s;
+  }
+  .admin-input:focus { border-color: var(--leaf); }
+  .btn-login {
+    width: 100%; padding: 12px; background: var(--deep-green); color: white;
+    border: none; border-radius: 8px; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-login:hover { background: var(--leaf); }
+  .login-error { color: var(--red-notice); font-size: 12px; margin-top: 8px; display: none; }
+
+  .admin-panel { display: none; }
+  .admin-topbar {
+    background: var(--deep-green); color: white; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-radius: 10px; margin-bottom: 24px;
+  }
+  .admin-topbar h3 { font-size: 15px; font-weight: 700; }
+  .admin-topbar span { font-size: 12px; opacity: 0.75; font-family: 'Noto Sans Bengali', sans-serif; }
+  .btn-logout {
+    background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-logout:hover { background: rgba(255,255,255,0.28); }
+
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .admin-form-box {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    border-top: 4px solid var(--gold);
+  }
+  .admin-form-box h4 { font-size: 14px; font-weight: 700; color: var(--deep-green); margin-bottom: 18px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 9px 12px; border: 1.5px solid var(--border);
+    border-radius: 7px; font-size: 13px; font-family: inherit;
+    outline: none; transition: border 0.2s; background: var(--cream);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--leaf); background: white; }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+  .btn-add-notice {
+    width: 100%; padding: 11px; background: var(--gold); color: var(--deep-green);
+    border: none; border-radius: 8px; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: background 0.2s; margin-top: 4px;
+  }
+  .btn-add-notice:hover { background: #b8851f; color: white; }
+  .form-success { color: var(--leaf); font-size: 12px; margin-top: 10px; text-align: center; display: none; font-weight: 600; }
+
+  .admin-notices-box {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    border-top: 4px solid var(--leaf);
+  }
+  .admin-notices-box h4 { font-size: 14px; font-weight: 700; color: var(--deep-green); margin-bottom: 18px; }
+  .admin-notice-item {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .admin-notice-item .ntitle { font-weight: 600; font-size: 13px; color: var(--charcoal); }
+  .admin-notice-item .ndate { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .admin-notice-item .ntag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: var(--gold-light); color: var(--gold); white-space: nowrap; }
+  .admin-notice-item .ntag.urgent { background: #fdecea; color: var(--red-notice); }
+  .btn-delete {
+    background: #fdecea; color: var(--red-notice); border: none;
+    border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700;
+    cursor: pointer; flex-shrink: 0; transition: background 0.2s;
+  }
+  .btn-delete:hover { background: var(--red-notice); color: white; }
+  .empty-msg { font-size: 13px; color: var(--muted); text-align: center; padding: 20px; font-style: italic; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 650px) {
+    header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .about-grid, .contact-grid, .admin-grid { grid-template-columns: 1fr; }
+    .section { padding: 20px 14px; }
+    nav a { padding: 10px 12px; font-size: 12px; }
+    .hero { padding: 28px 20px; }
+    .hero h2 { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="top-strip">
+  <span>🏛️ Assam Samagra Siksha | Block Agomani, Dhubri, Assam</span>
+  <span>📅 Academic Year 2025–26</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-circle">🏫</div>
+  <div class="header-text">
+    <div class="assamese-title">ঝসকাল মণ্ডল সমল কেন্দ্ৰ | Jhaskal Cluster</div>
+    <h1>Cluster Resource Centre — Jhaskal</h1>
+    <div class="sub">Block: Agomani &nbsp;|&nbsp; District: Dhubri &nbsp;|&nbsp; Assam Samagra Siksha &nbsp;|&nbsp; ASSEB Division-I</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a class="active" onclick="show('home')">🏠 Home / গৃহ</a>
+  <a onclick="show('about')">ℹ️ About / আমাৰ বিষয়ে</a>
+  <a onclick="show('schools')">🏫 Schools / বিদ্যালয়</a>
+  <a onclick="show('notices')">📢 Notices / জাননী</a>
+  <a onclick="show('calendar')">📅 Calendar / পঞ্জিকা</a>
+  <a onclick="show('gallery')">🖼️ Gallery / গেলেৰী</a>
+  <a onclick="show('contact')">📞 Contact / যোগাযোগ</a>
+  <a onclick="show('admin')" style="margin-left:auto;background:rgba(255,255,255,0.07);">🔐 Admin</a>
+</nav>
+
+<!-- NOTICE TICKER -->
+<div class="notice-bar">
+  <span class="notice-label">🔔 NOTICE</span>
+  <span class="notice-ticker">
+    PAT পৰীক্ষাৰ তথ্য portal-ত প্ৰৱেশ কৰাওক &nbsp;●&nbsp;
+    S02 Form পূৰণ কৰাৰ বাবে অনুৰোধ জনোৱা হ'ল &nbsp;●&nbsp;
+    Aadhaar Biometric Update — সকলো ছাত্ৰছাত্ৰীৰ বাবে আৱশ্যকীয় &nbsp;●&nbsp;
+    PAT data entry: All HTs please submit by deadline &nbsp;●&nbsp;
+    S02 Forms for students without PEN — submit immediately &nbsp;●&nbsp;
+    Aadhaar seeding for all students — urgent
+  </span>
+</div>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div class="section active" id="home">
+
+  <div class="hero">
+    <h2>Jhaskal Cluster — Agomani Block</h2>
+    <div class="as-sub">ঝসকাল মণ্ডল সমল কেন্দ্ৰ — শিক্ষাৰে আলোকিত এক নতুন দিগন্ত</div>
+    <p>Serving 10 schools under Assam Samagra Siksha, Block Agomani, District Dhubri — committed to quality education and holistic development of every child.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="num">10</div>
+      <div class="lbl">Schools</div>
+      <div class="lbl-as">বিদ্যালয়</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">1</div>
+      <div class="lbl">High School</div>
+      <div class="lbl-as">উচ্চ বিদ্যালয়</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">7</div>
+      <div class="lbl">LP Schools</div>
+      <div class="lbl-as">প্ৰাথমিক বিদ্যালয়</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">1</div>
+      <div class="lbl">ME School</div>
+      <div class="lbl-as">মধ্য ইংৰাজী</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">1</div>
+      <div class="lbl">VLP School</div>
+      <div class="lbl-as">ভিলেজ LP</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">Dhubri</div>
+      <div class="lbl">District</div>
+      <div class="lbl-as">জিলা</div>
+    </div>
+  </div>
+
+  <div class="section-title">Latest Notices</div>
+  <div class="section-title-as">শেহতীয়া জাননীসমূহ</div>
+  <div class="notice-list" id="homeNoticeList">
+    <!-- Loaded dynamically from Admin Panel -->
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div class="section" id="about">
+  <div class="section-title">About Jhaskal Cluster</div>
+  <div class="section-title-as">ঝসকাল মণ্ডল সমল কেন্দ্ৰৰ বিষয়ে</div>
+
+  <div class="about-grid">
+    <div>
+      <div class="info-box" style="margin-bottom:16px">
+        <h3>🏛️ Cluster Details / ক্লাষ্টাৰৰ তথ্য</h3>
+        <div class="info-row"><span class="key">Cluster Name</span><span class="val">ঝসকাল মণ্ডল সমল কেন্দ্ৰ</span></div>
+        <div class="info-row"><span class="key">Block / ব্লক</span><span class="val">Agomani</span></div>
+        <div class="info-row"><span class="key">District / জিলা</span><span class="val">Dhubri</span></div>
+        <div class="info-row"><span class="key">State / ৰাজ্য</span><span class="val">Assam</span></div>
+        <div class="info-row"><span class="key">Authority</span><span class="val">Assam Samagra Siksha</span></div>
+        <div class="info-row"><span class="key">ASSEB Division</span><span class="val">Division-I, Bamunimaidam, Guwahati</span></div>
+        <div class="info-row"><span class="key">Total Schools</span><span class="val">10</span></div>
+      </div>
+
+      <div class="info-box">
+        <h3>🎯 Vision / দৃষ্টিভংগী</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px;">To provide quality, inclusive, and equitable education to every child in the Jhaskal Cluster, aligning with the goals of National Education Policy 2020.</p>
+        <p style="font-family:'Noto Sans Bengali',sans-serif;font-size:13px;color:var(--leaf);line-height:1.7;">জাতীয় শিক্ষা নীতি ২০২০-ৰ লক্ষ্য অনুযায়ী সকলো শিশুক গুণগত, সমতামূলক আৰু অন্তৰ্ভুক্তিমূলক শিক্ষা প্ৰদান কৰা।</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="crc-card" style="margin-bottom:16px">
+        <div class="crc-avatar">👨‍💼</div>
+        <h3>Cluster Resource Coordinator</h3>
+        <div class="role">CRC — Jhaskal Cluster, Agomani Block</div>
+        <div class="as-role">ক্লাষ্টাৰ সম্পদ সমন্বয়কাৰী</div>
+      </div>
+
+      <div class="info-box">
+        <h3>📋 Responsibilities / দায়িত্বসমূহ</h3>
+        <div style="font-size:13px;color:var(--muted);line-height:1.8;">
+          ✅ School monitoring & supervision<br>
+          ✅ Teacher training coordination<br>
+          ✅ Data submission (PAT, UDISE, PEN)<br>
+          ✅ Samagra Siksha scheme implementation<br>
+          ✅ Notice circulation to Head Teachers<br>
+          ✅ Academic calendar management<br>
+          ✅ বিদ্যালয় পৰিদৰ্শন আৰু তদাৰকী
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SCHOOLS ═══════════════ -->
+<div class="section" id="schools">
+  <div class="section-title">Schools Under Jhaskal Cluster</div>
+  <div class="section-title-as">ঝসকাল মণ্ডল সমল কেন্দ্ৰৰ অধীনস্থ বিদ্যালয়সমূহ</div>
+
+  <!-- SCHOOL QUICK LINK LIST -->
+  <div class="school-index">
+    <div class="school-index-title">📋 School List / বিদ্যালয়ৰ তালিকা</div>
+    <ol class="school-index-list">
+      <li><a href="#sc1">Ratiadaha High School <span class="as-link">ৰাটিয়াদহা উচ্চ বিদ্যালয়</span></a></li>
+      <li><a href="#sc2">2415 No. Halghara LPS <span class="as-link">২৪১৫ নং হালঘৰা এলপিএছ</span></a></li>
+      <li><a href="#sc3">2214 No. Jhaskal Pt-III LPS <span class="as-link">২২১৪ নং জষকল খণ্ড-III এলপিএছ</span></a></li>
+      <li><a href="#sc4">066 No. Amar Parhashali LP <span class="as-link">০৬৬ নং আমাৰ পঢ়াশালি এলপি</span></a></li>
+      <li><a href="#sc5">Dhupal Chandra Roy LPS <span class="as-link">ধুপাল চন্দ্ৰ ৰয় এলপিএছ</span></a></li>
+      <li><a href="#sc6">Jhaskal ME School <span class="as-link">জষকল মধ্য ইংৰাজী বিদ্যালয়</span></a></li>
+      <li><a href="#sc7">Pub Jhaskal LP School <span class="as-link">পূব জষকল প্ৰাথমিক বিদ্যালয়</span></a></li>
+      <li><a href="#sc8">2353 No. Udayab Pradhani LPS <span class="as-link">২৩৫৩ নং উদয়াব প্ৰধানী এলপিএছ</span></a></li>
+      <li><a href="#sc9">7 No. Brajanath Prodhani LPS <span class="as-link">৭ নং ব্ৰজনাথ প্ৰধানী এলপিএছ</span></a></li>
+      <li><a href="#sc10">Mangobinda Chk. VLP School <span class="as-link">মংগোবিন্দা চকৰ ভিলেজ এলপি বিদ্যালয়</span></a></li>
+    </ol>
+  </div>
+
+  <div class="schools-grid">
+
+    <div class="school-card" id="sc1">
+      <span class="school-type-badge badge-hs">HIGH SCHOOL</span>
+      <div class="school-name">Ratiadaha High School</div>
+      <div class="school-name-as">ৰাটিয়াদহা উচ্চ বিদ্যালয়</div>
+      <div class="school-meta">
+        <span>📍 Ratiadaha, Agomani Block</span>
+        <span>🏛️ District: Dhubri</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc2">
+      <span class="school-type-badge badge-lps">LP SCHOOL</span>
+      <div class="school-name">2415 No. Halghara LPS</div>
+      <div class="school-name-as">২৪১৫ নং হালঘৰা এলপিএছ</div>
+      <div class="school-meta">
+        <span>📍 Halghara, Agomani Block</span>
+        <span>🆔 UDISE: 2415</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc3">
+      <span class="school-type-badge badge-lps">LP SCHOOL</span>
+      <div class="school-name">2214 No. Jhaskal Pt-III LPS</div>
+      <div class="school-name-as">২২১৪ নং জষকল খণ্ড-III এলপিএছ</div>
+      <div class="school-meta">
+        <span>📍 Jhaskal Part-III, Agomani</span>
+        <span>🆔 UDISE: 2214</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc4">
+      <span class="school-type-badge badge-lps">LP SCHOOL</span>
+      <div class="school-name">066 No. Amar Parhashali LP</div>
+      <div class="school-name-as">০৬৬ নং আমাৰ পঢ়াশালি এলপি</div>
+      <div class="school-meta">
+        <span>📍 Agomani Block, Dhubri</span>
+        <span>🆔 UDISE: 066</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc5">
+      <span class="school-type-badge badge-lps">LP SCHOOL</span>
+      <div class="school-name">Dhupal Chandra Roy LPS</div>
+      <div class="school-name-as">ধুপাল চন্দ্ৰ ৰয় এলপিএছ</div>
+      <div class="school-meta">
+        <span>📍 Agomani Block, Dhubri</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc6">
+      <span class="school-type-badge badge-me">ME SCHOOL</span>
+      <div class="school-name">Jhaskal ME School</div>
+      <div class="school-name-as">জষকল মধ্য ইংৰাজী বিদ্যালয়</div>
+      <div class="school-meta">
+        <span>📍 Jhaskal, Agomani Block</span>
+        <span>🏫 Middle English School</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc7">
+      <span class="school-type-badge badge-lps">LP SCHOOL</span>
+      <div class="school-name">Pub Jhaskal LP School</div>
+      <div class="school-name-as">পূব জষকল প্ৰাথমিক বিদ্যালয়</div>
+      <div class="school-meta">
+        <span>📍 East Jhaskal, Agomani</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc8">
+      <span class="school-type-badge badge-lps">LP SCHOOL</span>
+      <div class="school-name">2353 No. Udayab Pradhani LPS</div>
+      <div class="school-name-as">২৩৫৩ নং উদয়াব প্ৰধানী এলপিএছ</div>
+      <div class="school-meta">
+        <span>📍 Agomani Block, Dhubri</span>
+        <span>🆔 UDISE: 2353</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc9">
+      <span class="school-type-badge badge-lps">LP SCHOOL</span>
+      <div class="school-name">7 No. Brajanath Prodhani LPS</div>
+      <div class="school-name-as">৭ নং ব্ৰজনাথ প্ৰধানী এলপিএছ</div>
+      <div class="school-meta">
+        <span>📍 Agomani Block, Dhubri</span>
+        <span>🆔 No. 7</span>
+      </div>
+    </div>
+
+    <div class="school-card" id="sc10">
+      <span class="school-type-badge badge-vlp">VLP SCHOOL</span>
+      <div class="school-name">Mangobinda Chk. VLP School</div>
+      <div class="school-name-as">মংগোবিন্দা চকৰ ভিলেজ এলপি বিদ্যালয়</div>
+      <div class="school-meta">
+        <span>📍 Agomani Block, Dhubri</span>
+        <span>🏫 Village Level Primary</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ NOTICES ═══════════════ -->
+<div class="section" id="notices">
+  <div class="section-title">Official Notices & Circulars</div>
+  <div class="section-title-as">চৰকাৰী জাননী আৰু পৰিপত্ৰসমূহ</div>
+  <div class="notice-list" id="publicNoticeList">
+    <!-- Loaded dynamically from Admin Panel -->
+  </div>
+</div>
+
+<!-- ═══════════════ CALENDAR ═══════════════ -->
+<div class="section" id="calendar">
+  <div class="section-title">Academic Calendar 2025–26</div>
+  <div class="section-title-as">শৈক্ষিক বৰ্ষপঞ্জী ২০২৫–২৬</div>
+
+  <div class="calendar-grid">
+    <div class="cal-card">
+      <div class="cal-month">April / এপ্ৰিল <span class="as">2025</span></div>
+      <div class="cal-events">
+        <div class="cal-event"><div class="cal-dot"></div><div>New Academic Session begins (নতুন শিক্ষাবৰ্ষ আৰম্ভ)</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>Enrollment drive / নামভৰ্তি অভিযান</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>School Mapping / বিদ্যালয় মেপিং</div></div>
+      </div>
+    </div>
+    <div class="cal-card">
+      <div class="cal-month">May / মে' <span class="as">2025</span></div>
+      <div class="cal-events">
+        <div class="cal-event"><div class="cal-dot"></div><div>PAT-1 / প্ৰথম পৰ্যায়ক মূল্যায়ন পৰীক্ষা</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>PAT Portal Data Entry</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>Mid-Day Meal monitoring</div></div>
+      </div>
+    </div>
+    <div class="cal-card">
+      <div class="cal-month">June / জুন <span class="as">2025</span></div>
+      <div class="cal-events">
+        <div class="cal-event"><div class="cal-dot"></div><div>Aadhaar Seeding Drive</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>S02 Form submission</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>CRC school visits / বিদ্যালয় পৰিদৰ্শন</div></div>
+      </div>
+    </div>
+    <div class="cal-card">
+      <div class="cal-month">August / আগষ্ট <span class="as">2025</span></div>
+      <div class="cal-events">
+        <div class="cal-event"><div class="cal-dot"></div><div>Independence Day (স্বাধীনতা দিৱস)</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>PAT-2 / দ্বিতীয় পৰ্যায়ক মূল্যায়ন</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>Teacher Training / শিক্ষক প্ৰশিক্ষণ</div></div>
+      </div>
+    </div>
+    <div class="cal-card">
+      <div class="cal-month">November / নৱেম্বৰ <span class="as">2025</span></div>
+      <div class="cal-events">
+        <div class="cal-event"><div class="cal-dot"></div><div>Half-Yearly Exam / অৰ্ধবাৰ্ষিক পৰীক্ষা</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>Children's Day (শিশু দিৱস)</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>UDISE+ data submission</div></div>
+      </div>
+    </div>
+    <div class="cal-card">
+      <div class="cal-month">February / ফেব্ৰুৱাৰী <span class="as">2026</span></div>
+      <div class="cal-events">
+        <div class="cal-event"><div class="cal-dot"></div><div>Annual Exam / বাৰ্ষিক পৰীক্ষা</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>Sports Day / ক্ৰীড়া দিৱস</div></div>
+        <div class="cal-event"><div class="cal-dot"></div><div>Result preparation</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<div class="section" id="gallery">
+  <div class="section-title">Photo Gallery</div>
+  <div class="section-title-as">ফটো গেলেৰী</div>
+  <div class="gallery-grid">
+    <div class="gallery-item" style="background:linear-gradient(135deg,#bbdefb,#90caf9)">🎓<div class="gallery-caption">Annual Function / বাৰ্ষিক অনুষ্ঠান</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#c8e6c9,#a5d6a7)">🌳<div class="gallery-caption">Tree Plantation / বৃক্ষৰোপণ</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#fff9c4,#fff176)">🏆<div class="gallery-caption">Sports Day / ক্ৰীড়া দিৱস</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#f8bbd0,#f48fb1)">🇮🇳<div class="gallery-caption">Independence Day / স্বাধীনতা দিৱস</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#d1c4e9,#b39ddb)">📚<div class="gallery-caption">Reading Programme / পঠন কাৰ্যসূচী</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#ffccbc,#ffab91)">🍽️<div class="gallery-caption">Mid-Day Meal / মিড ডে মিল</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#b2ebf2,#80deea)">🧹<div class="gallery-caption">Swachhta Abhiyan / স্বচ্ছতা অভিযান</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#dcedc8,#c5e1a5)">👨‍🏫<div class="gallery-caption">Teacher Training / শিক্ষক প্ৰশিক্ষণ</div></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:16px;font-style:italic;">📷 Upload real photos to replace these placeholders. / প্ৰকৃত ফটো আপলোড কৰক।</p>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div class="section" id="contact">
+  <div class="section-title">Contact Us</div>
+  <div class="section-title-as">যোগাযোগ কৰক</div>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>🏢 Mandal Samal Kendra / ঝসকাল মণ্ডল সমল কেন্দ্ৰ</h3>
+      <div class="contact-row">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Address / ঠিকনা</div>
+          <div class="contact-val">Jhaskal CRC, Block Agomani<br>District Dhubri, Assam</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">🏛️</span>
+        <div>
+          <div class="contact-label">Authority / কৰ্তৃপক্ষ</div>
+          <div class="contact-val">Assam Samagra Siksha<br>ASSEB Division-I, Bamunimaidam, Guwahati</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">🗓️</span>
+        <div>
+          <div class="contact-label">Office Hours / কাৰ্যালয়ৰ সময়</div>
+          <div class="contact-val">Mon–Fri: 10:00 AM – 5:00 PM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>👤 Cluster Resource Coordinator</h3>
+      <div class="contact-row">
+        <span class="contact-icon">👨‍💼</span>
+        <div>
+          <div class="contact-label">Designation / পদবী</div>
+          <div class="contact-val">CRC — Jhaskal Cluster<br><span style="font-family:'Noto Sans Bengali',sans-serif;font-size:12px;">ঝসকাল মণ্ডল সমল কেন্দ্ৰ</span></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-label">Phone / ফোন</div>
+          <div class="contact-val">+91 XXXXXXXXXX</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Email / ইমেইল</div>
+          <div class="contact-val">crc.jhaskal@samagrasiksha.assam.gov.in</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">🏫</span>
+        <div>
+          <div class="contact-label">MSK Coordinator</div>
+          <div class="contact-val">Jhosakal MSK, Block Agomani</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN ═══════════════ -->
+<div class="section" id="admin">
+  <div class="section-title">Admin Panel</div>
+  <div class="section-title-as">প্ৰশাসক পেনেল — জাননী আপলোড কৰক</div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="adminLogin">
+    <div class="admin-login-wrap">
+      <div class="lock">🔐</div>
+      <h2>Admin Login</h2>
+      <p>MSK Coordinator — ঝসকাল মণ্ডল সমল কেন্দ্ৰ</p>
+      <input class="admin-input" type="password" id="adminPass" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <button class="btn-login" onclick="doLogin()">🔓 Login / প্ৰৱেশ কৰক</button>
+      <div class="login-error" id="loginErr">❌ Wrong password. Try again. / পাছৱৰ্ড ভুল।</div>
+      <p style="margin-top:18px;font-size:11px;color:var(--muted);">Default password: <strong>jhaskal2025</strong></p>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="adminDash" class="admin-panel">
+    <div class="admin-topbar">
+      <div>
+        <h3>🛠️ Notice Management Dashboard</h3>
+        <span>ঝসকাল মণ্ডল সমল কেন্দ্ৰ — জাননী পৰিচালনা</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+
+    <div class="admin-grid">
+      <!-- ADD NOTICE FORM -->
+      <div class="admin-form-box">
+        <h4>➕ Add New Notice / নতুন জাননী যোগ কৰক</h4>
+
+        <div class="form-group">
+          <label>Notice Title (English) *</label>
+          <input type="text" id="nTitleEn" placeholder="e.g. PAT Response Entry Deadline"/>
+        </div>
+        <div class="form-group">
+          <label>জাননীৰ শিৰোনাম (অসমীয়া)</label>
+          <input type="text" id="nTitleAs" placeholder="যেনে: PAT উত্তৰ প'ৰ্টেলত দিওক"/>
+        </div>
+        <div class="form-group">
+          <label>Notice Type / প্ৰকাৰ *</label>
+          <select id="nType">
+            <option value="general">📋 General / সাধাৰণ</option>
+            <option value="urgent">⚠️ URGENT / জৰুৰী</option>
+            <option value="pat">📝 PAT পৰীক্ষা</option>
+            <option value="mdm">🍽️ Mid-Day Meal</option>
+            <option value="udise">📊 UDISE+</option>
+            <option value="aadhaar">🪪 Aadhaar</option>
+            <option value="training">👨‍🏫 Teacher Training</option>
+            <option value="exam">📅 Examination</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date / তাৰিখ *</label>
+          <input type="date" id="nDate"/>
+        </div>
+        <div class="form-group">
+          <label>PDF Link (optional) / PDF লিংক</label>
+          <input type="url" id="nPdf" placeholder="https://drive.google.com/..."/>
+        </div>
+        <div class="form-group">
+          <label>Additional Note / অতিৰিক্ত টোকা</label>
+          <textarea id="nNote" placeholder="Any extra details..."></textarea>
+        </div>
+        <button class="btn-add-notice" onclick="addNotice()">📤 Publish Notice / জাননী প্ৰকাশ কৰক</button>
+        <div class="form-success" id="formSuccess">✅ Notice published successfully! / জাননী সফলভাৱে প্ৰকাশিত হ'ল!</div>
+      </div>
+
+      <!-- MANAGE NOTICES -->
+      <div class="admin-notices-box">
+        <h4>📋 Manage Notices / জাননী পৰিচালনা (<span id="noticeCount">0</span>)</h4>
+        <div id="adminNoticeList">
+          <div class="empty-msg">No notices yet. Add one! / এতিয়ালৈকে কোনো জাননী নাই।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="as">ঝসকাল মণ্ডল সমল কেন্দ্ৰ — অসম সমগ্ৰ শিক্ষা | ব্লক: আগমনি | জিলা: ধুবুৰী</div>
+  <div>Jhaskal Cluster Resource Centre &nbsp;|&nbsp; Assam Samagra Siksha &nbsp;|&nbsp; Block Agomani, Dhubri, Assam</div>
+  <div style="margin-top:8px;opacity:0.6;">© 2025–26 &nbsp;|&nbsp; Developed for educational purposes under Samagra Siksha, Assam</div>
+</footer>
+
+<script>
+  const ADMIN_PASSWORD = 'jhaskal2025';
+
+  // ── NAVIGATION ──
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── LOGIN / LOGOUT ──
+  function doLogin() {
+    const pass = document.getElementById('adminPass').value;
+    if (pass === ADMIN_PASSWORD) {
+      document.getElementById('adminLogin').style.display = 'none';
+      document.getElementById('adminDash').style.display = 'block';
+      document.getElementById('loginErr').style.display = 'none';
+      document.getElementById('adminPass').value = '';
+      loadAdminList();
+    } else {
+      document.getElementById('loginErr').style.display = 'block';
+      document.getElementById('adminPass').value = '';
+    }
+  }
+
+  function doLogout() {
+    document.getElementById('adminLogin').style.display = 'block';
+    document.getElementById('adminDash').style.display = 'none';
+  }
+
+  // ── NOTICE STORAGE ──
+  function getNotices() {
+    try { return JSON.parse(localStorage.getItem('msk_notices') || '[]'); }
+    catch(e) { return []; }
+  }
+  function saveNotices(arr) {
+    localStorage.setItem('msk_notices', JSON.stringify(arr));
+  }
+
+  // ── TYPE CONFIG ──
+  const typeConfig = {
+    urgent:   { label: '⚠️ URGENT জৰুৰী',  cls: 'urgent' },
+    general:  { label: '📋 General',         cls: '' },
+    pat:      { label: '📝 PAT পৰীক্ষা',    cls: '' },
+    mdm:      { label: '🍽️ MDM',             cls: '' },
+    udise:    { label: '📊 UDISE+',          cls: '' },
+    aadhaar:  { label: '🪪 Aadhaar',         cls: '' },
+    training: { label: '👨‍🏫 Training',       cls: '' },
+    exam:     { label: '📅 Exam',            cls: '' },
+  };
+
+  // ── ADD NOTICE ──
+  function addNotice() {
+    const titleEn = document.getElementById('nTitleEn').value.trim();
+    const titleAs = document.getElementById('nTitleAs').value.trim();
+    const type    = document.getElementById('nType').value;
+    const date    = document.getElementById('nDate').value;
+    const pdf     = document.getElementById('nPdf').value.trim();
+    const note    = document.getElementById('nNote').value.trim();
+
+    if (!titleEn || !date) {
+      alert('Please fill in Title (English) and Date. / শিৰোনাম আৰু তাৰিখ পূৰণ কৰক।');
+      return;
+    }
+
+    const notices = getNotices();
+    const newNotice = {
+      id: Date.now(),
+      titleEn, titleAs, type, date, pdf, note
+    };
+    notices.unshift(newNotice); // newest first
+    saveNotices(notices);
+
+    // clear form
+    document.getElementById('nTitleEn').value = '';
+    document.getElementById('nTitleAs').value = '';
+    document.getElementById('nType').value = 'general';
+    document.getElementById('nDate').value = '';
+    document.getElementById('nPdf').value = '';
+    document.getElementById('nNote').value = '';
+
+    // show success
+    const succ = document.getElementById('formSuccess');
+    succ.style.display = 'block';
+    setTimeout(() => succ.style.display = 'none', 3000);
+
+    loadAdminList();
+    renderPublicNotices();
+  }
+
+  // ── DELETE NOTICE ──
+  function deleteNotice(id) {
+    if (!confirm('Delete this notice? / এই জাননী মচিব?')) return;
+    const notices = getNotices().filter(n => n.id !== id);
+    saveNotices(notices);
+    loadAdminList();
+    renderPublicNotices();
+  }
+
+  // ── ADMIN LIST ──
+  function loadAdminList() {
+    const notices = getNotices();
+    const el = document.getElementById('adminNoticeList');
+    document.getElementById('noticeCount').textContent = notices.length;
+
+    if (notices.length === 0) {
+      el.innerHTML = '<div class="empty-msg">No notices yet. / এতিয়ালৈকে কোনো জাননী নাই।</div>';
+      return;
+    }
+
+    el.innerHTML = notices.map(n => {
+      const tc = typeConfig[n.type] || typeConfig.general;
+      const dateStr = n.date ? new Date(n.date).toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}) : '';
+      return `
+        <div class="admin-notice-item">
+          <div style="flex:1;min-width:0">
+            <div class="ntitle">${n.titleEn}</div>
+            ${n.titleAs ? `<div style="font-family:'Noto Sans Bengali',sans-serif;font-size:11px;color:var(--leaf)">${n.titleAs}</div>` : ''}
+            <div class="ndate">📅 ${dateStr} ${n.pdf ? '&nbsp;|&nbsp; <a href="'+n.pdf+'" target="_blank" style="color:var(--gold);font-size:11px;">📄 PDF</a>' : ''}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+            <span class="ntag ${tc.cls}">${tc.label}</span>
+            <button class="btn-delete" onclick="deleteNotice(${n.id})">🗑️ Delete</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── PUBLIC NOTICES (Notices page + Home page) ──
+  function renderPublicNotices() {
+    const notices = getNotices();
+    const containers = ['publicNoticeList', 'homeNoticeList'];
+
+    containers.forEach(cid => {
+      const el = document.getElementById(cid);
+      if (!el) return;
+
+      if (notices.length === 0) {
+        el.innerHTML = `
+          <div class="notice-item">
+            <div><div class="notice-title">No notices at the moment.</div>
+            <div class="notice-title-as" style="font-family:'Noto Sans Bengali',sans-serif">এতিয়ালৈকে কোনো জাননী নাই।</div></div>
+          </div>`;
+        return;
+      }
+
+      const list = cid === 'homeNoticeList' ? notices.slice(0, 3) : notices;
+      el.innerHTML = list.map(n => {
+        const tc = typeConfig[n.type] || typeConfig.general;
+        const dateStr = n.date ? new Date(n.date).toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}) : '';
+        return `
+          <div class="notice-item ${n.type === 'urgent' ? 'urgent' : ''}">
+            <div>
+              <div class="notice-date">📅 ${dateStr}</div>
+              <div class="notice-title">${n.titleEn}${n.pdf ? ' &nbsp;<a href="'+n.pdf+'" target="_blank" style="color:var(--gold);font-size:12px;font-weight:700;">📄 View PDF</a>' : ''}</div>
+              ${n.titleAs ? `<div class="notice-title-as">${n.titleAs}</div>` : ''}
+              ${n.note ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${n.note}</div>` : ''}
+            </div>
+            <span class="notice-tag ${tc.cls}">${tc.label}</span>
+          </div>`;
+      }).join('');
+    });
+
+    // update ticker
+    const tickerEl = document.querySelector('.notice-ticker');
+    if (tickerEl && notices.length > 0) {
+      tickerEl.textContent = notices.map(n => n.titleEn + (n.titleAs ? ' — ' + n.titleAs : '')).join(' ● ');
+    }
+  }
+
+  // ── INIT on page load ──
+  window.addEventListener('load', () => {
+    // Set today's date as default
+    const today = new Date().toISOString().split('T')[0];
+    const dateFld = document.getElementById('nDate');
+    if (dateFld) dateFld.value = today;
+
+    renderPublicNotices();
+  });
+</script>
+</body>
+</html>
